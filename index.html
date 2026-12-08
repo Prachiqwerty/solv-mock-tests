@@ -7,7 +7,7 @@
 <title>Solv · Free JEE Main PYQs and mock tests · Phase 1 prototype v2</title>
 <meta name="description" content="Free JEE Main previous year questions, chapter by chapter, and full mock tests in the real exam format, with step-by-step solutions. Run by Scaler School of Technology.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/antd@5.22.2/dist/reset.css">
 <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
@@ -3442,6 +3442,79 @@ body.authed .sstrip{margin-bottom:0}
 .mk-saved.dirty{color:#B45309;font-weight:600}.mk-saved.dirty .anticon{color:#D97706}
 .mk-any{display:flex;gap:8px;align-items:flex-start;margin:12px 0 14px;padding:10px 12px;border-radius:10px;background:#F5F7FA;font-size:13px;color:var(--ink2);line-height:1.5}.mk-any .anticon{color:var(--brand);margin-top:3px}
 .mk-ins{font-weight:600}
+/* instructions screen before a mock starts */
+.msi{background:#fff;min-height:100vh;font-family:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:-.01em}
+.msi .ant-btn,.msi .ant-checkbox-wrapper{font-family:inherit}
+.qx-page.msi .qbar{position:sticky!important;top:0!important;z-index:60}
+.msi .qbar .ttl,.msi .qbar .pos{font-family:inherit;font-size:13px}
+.msi-shell{max-width:760px;margin:0 auto;padding:48px 24px 160px}
+.msi-doc{min-width:0}
+.msi-eye{display:none}
+.msi-h1{font-size:26px;line-height:1.25;font-weight:700;letter-spacing:-.03em;margin:0 0 10px}
+.msi-lead{font-size:13.5px;line-height:1.7;color:var(--mut);margin:0}
+.msi-again{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:10px;background:#F4F5F7;font-size:13px;color:var(--ink2);line-height:1.6}
+.msi-again .anticon{margin-top:4px}
+.msi-sec{margin-top:16px;padding:24px 28px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.msi-head{padding:0 4px 8px}
+.msi-sec .msi-h2{margin-bottom:16px}
+.msi-h2{display:flex;align-items:baseline;gap:12px;font-size:16px;font-weight:700;margin:0 0 16px;letter-spacing:-.02em;scroll-margin-top:90px}
+.msi-h2 span{font-size:12px;font-weight:500;color:var(--mut2)}
+.msi-h3{font-size:13.5px;font-weight:700;margin:22px 0 4px;color:var(--ink)}
+.msi-pts{list-style:none;margin:8px 0 0;padding:0}
+.msi-pts li{display:flex;gap:14px;padding:5px 0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.msi-pts li b{color:var(--ink);font-weight:600}
+.msi-pn{flex:none;width:30px;color:#B4BAC4;font-size:12px;padding-top:2px}
+.msi-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin:0 0 10px;border:1px solid var(--line2);border-radius:10px;overflow:hidden}
+.msi-tbl th,.msi-tbl td{text-align:left;padding:9px 14px;border-bottom:1px solid var(--line2);vertical-align:top;font-weight:400}
+.msi-tbl tbody th{width:40%;color:var(--mut);background:#FAFAFB}
+.msi-tbl tbody tr:last-child th,.msi-tbl tbody tr:last-child td{border-bottom:0}
+.msi-tbl td{color:var(--ink)}
+.msi-tbl thead th{color:var(--mut);font-size:12px;background:#FAFAFB}
+.msi-mk td:last-child,.msi-mk th:last-child{width:80px;text-align:right}
+.msi-mk td b{font-weight:600}
+.msi-dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.msi-dd>div{border-radius:10px;padding:14px 16px}
+.msi-do{background:var(--brand-50)}.msi-dont{background:#F3F4F6}
+.msi-dd em{display:flex;align-items:center;gap:8px;font-style:normal;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.msi-do em .anticon{color:var(--brand)}.msi-dont em .anticon{color:var(--ink2)}
+.msi-dd ul{list-style:none;margin:0;padding:0}
+.msi-dd li{display:flex;gap:10px;padding:5px 0;font-size:13.5px;line-height:1.65;color:var(--ink2)}
+.msi-dd li i{flex:none;font-style:normal;font-size:11px;padding-top:4px}
+.msi-do li i{color:var(--brand)}.msi-dont li i{color:var(--mut2)}
+.msi-key{list-style:none;margin:8px 0 8px 44px;padding:14px 16px;display:grid;gap:10px;background:#F8F9FB;border:1px solid var(--line2);border-radius:10px}
+.msi-key li{display:flex;gap:14px;align-items:center}
+.msi-key .mkg-p{flex:none;width:30px!important}
+.msi-key .mkg-p a{width:30px!important;height:30px!important;font-size:12px!important;font-family:inherit;border-radius:7px}
+.msi-key b{font-size:13px;font-weight:600}.msi-key span{font-size:12.5px;color:var(--mut);margin-left:8px}
+.msi-key div:last-child{display:flex;flex-wrap:wrap;align-items:baseline}
+.msi-note{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--brand-50);font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.msi-fair-h{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:10px;background:#FFF8EB;border:1px solid #F7DDB0;margin-bottom:6px}
+.msi-fair-h span{flex:none;color:#B45309;font-size:16px;padding-top:2px}
+.msi-fair-h p{margin:0;font-size:13.5px;line-height:1.7;color:var(--ink2)}
+.msi-note b{color:var(--ink);font-weight:700}
+.msi-ack{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);box-shadow:0 -10px 30px -22px rgba(15,23,42,.35);backdrop-filter:blur(8px);border-top:1px solid var(--line2)}
+.msi-ack-in{max-width:760px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.msi-chk{flex:1;display:flex;gap:12px;align-items:center;cursor:pointer;font-size:13.5px;font-weight:500;line-height:1.55;color:var(--ink)}
+.msi-chk .ant-checkbox-inner{width:18px;height:18px}
+.msi-go{display:flex;align-items:center;gap:16px;flex:none}
+.msi-end{font-size:12.5px;color:var(--mut)}
+.msi-timer{color:var(--mut);font-family:inherit;font-size:12.5px}
+@media (max-width:720px){
+ .msi-shell{padding:28px 18px 150px}
+ .msi-h1{font-size:22px}
+ .msi-sec{margin-top:12px;padding:18px 16px}
+ .msi-key{margin-left:0}
+ .msi-dd{grid-template-columns:1fr;gap:20px}
+ .msi-pts li{gap:10px;font-size:13px}
+ .msi-dd li{font-size:13px}
+ .msi-pn{width:26px}
+ .msi-note{font-size:13px}
+ .msi-key span{margin-left:0;width:100%}
+ .msi-ack-in{flex-direction:column;align-items:stretch;gap:10px;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+ .msi .msi-timer{display:none}
+ .msi .qbar-in>.ant-btn{margin-left:auto}
+}
+
 .mk-ro .opts .opt{cursor:not-allowed}
 /* number pad */
 .mkpad{width:300px;margin-top:6px;border:1px solid var(--line);border-radius:14px;padding:12px;background:#fff}
@@ -5545,7 +5618,7 @@ function AuthModal({auth,onClose,onDone}){
  useEffect(()=>{if(auth){setStep('phone');setOtp('');setWait(30);setHelp(false);setKnown(auth.trigger==='header');setTouched({})}},[auth]);
  useEffect(()=>{if(step!=='otp')return;const iv=setInterval(()=>setWait(w=>w>0?w-1:0),1000);return()=>clearInterval(iv)},[step]);
  const titles={notify:'Sign up to get notified',test_custom:'Sign up to start this test',submit:'Verify your phone to see your result',give_up:'Verify your phone to see our solution',save:'Verify your phone to save this question',streak_card:'Verify your phone to start your streak',mock:'Sign up to start this test',header:'Welcome to Solv'};
- const subs={notify:'We\u2019ll tell you the day mock tests go live.',test_custom:'Your test starts right after you verify. Answers save to your account.',mock:'Your answers save to your account, so you can resume on any device. The timer starts after you verify.',submit:'Your answer'+(auth&&auth.label?' ('+auth.label+')':'')+' is kept. We submit it right after you verify, then show our solution.',give_up:'We\u2019ll open the solution right after you verify.',save:'We\u2019ll save it right after you verify.',streak_card:'One correct answer a day keeps your streak going.',header:'Enter your phone number and we\u2019ll send you a 6-digit code. No password needed.'};
+ const subs={notify:'We\u2019ll tell you the day mock tests go live.',test_custom:'After you verify, you\u2019ll see the instructions. The timer starts only when you tap Start test.',mock:'Your answers save to your account, so you can resume on any device. After you verify, you\u2019ll see the instructions. The timer starts only when you tap Start test.',submit:'Your answer'+(auth&&auth.label?' ('+auth.label+')':'')+' is kept. We submit it right after you verify, then show our solution.',give_up:'We\u2019ll open the solution right after you verify.',save:'We\u2019ll save it right after you verify.',streak_card:'One correct answer a day keeps your streak going.',header:'Enter your phone number and we\u2019ll send you a 6-digit code. No password needed.'};
  const okPhone=/^[6-9]\d{9}$/.test(phone);
  const okName=name.trim().length>=2;const okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());const okCls=!!cls;const okAll=okName&&okEmail&&okCls;
  const [uname,setUname]=useState('');const okUser=/^[a-z0-9_]{3,20}$/.test(uname);
@@ -5776,7 +5849,7 @@ function oneAtATime(st,other,thenStart){
   </div>`});
 }
 function startTest(st,id,opts){
- opts=opts||{};const go2=()=>{st.mockStart(id);go('/mock/'+id+'/test')};
+ opts=opts||{};const go2=()=>go('/mock/'+id+'/start');
  const run=()=>{const other=activeMock(st);
   if(other&&other.id!==id){oneAtATime(st,other,go2);return}
   if(opts.confirm){Modal.confirm({title:'Take this '+mkWord(MOCKM[id])+' again?',content:'You get a fresh timer and the same questions. Your first attempt stays your main score; this one shows as Attempt '+(((st.mocks[id]||{}).hist||[]).length+1)+'.',okText:'Start again',cancelText:'Not now',onOk:go2});return}
@@ -5784,7 +5857,7 @@ function startTest(st,id,opts){
  if(st.mode==='out'){st.openAuth({trigger:opts.trigger||'mock',run});return}
  run();
 }
-const mockRetake=(st,id)=>startTest(st,id,{confirm:true});
+const mockRetake=(st,id)=>startTest(st,id);
 function MockPill({st,m}){
  const a=(st.mocks||{})[m.id];const s=mockStatus(st,m.id);
  if(s==='done'){const n=(a.hist||[]).length;return html`<span className="pill mk-stp mk-taken">Taken${n>1?' \u00b7 '+n+' attempts':''}</span>`}
@@ -5920,7 +5993,7 @@ function MyTests(){
  if(st.mode==='out'||!list.length)return null;
  return html`<section className="mkl-blk"><div className="mkl-bh"><div><h2 className="mkl-h">My tests</h2><p>Tests you built. Retake any of them.</p></div></div>
   <div className="mkt-list">${list.map(m=>{const a=(st.mocks||{})[m.id];const s=mockStatus(st,m.id);const c=mkCfg(m);
-   const href=s==='done'?'#/mock/'+m.id+'/result':s==='progress'?'#/mock/'+m.id+'/test':'#/mock/'+m.id+'/test';
+   const href=s==='done'?'#/mock/'+m.id+'/result':s==='progress'?'#/mock/'+m.id+'/test':'#/mock/'+m.id+'/start';
    return html`<a key=${m.id} className="mkt-row" href=${href}><span className="mkt-ric">${Ic('ControlOutlined')}</span>
     <div className="mkt-rt"><b>${m.title}</b><span>${c.n} questions \u00b7 ${fmtDur(c.dur)} \u00b7 ${m.chs.length} chapter${m.chs.length>1?'s':''}: ${m.chs.slice(0,3).map(k=>CH[k].name).join(', ')}${m.chs.length>3?' +'+(m.chs.length-3):''}</span></div>
     <span className="mkt-rs">${s==='done'?html`<b>about ${Math.round(mkMain(a)/c.max*300)} / 300</b>`:s==='progress'?html`<span className="pill amber">In progress</span>`:null}</span>${Ic('RightOutlined')}</a>`})}</div></section>`;
@@ -6115,6 +6188,160 @@ function MockIntro({id}){
   </div>
  </div>`;
 }
+/* Instructions screen (acknowledgement before the timer starts). Shown after Start (and phone verification), before /test */
+function MockStart({id}){
+ const st=useStore();const m=MOCKM[id];const a=(st.mocks||{})[id];const mob=useIsMobile();const now=useNow(15000);
+ const [ok,setOk]=useState(false);const [bz,run]=useBusy();
+ const s=m?mockStatus(st,id):'new';
+ useEffect(()=>{if(!m)return;if(st.mode==='out')go(m.kind==='custom'?'/mock/build':'/mock/'+id);else if(s==='progress')go('/mock/'+id+'/test')},[st.mode,s]);
+ useEffect(()=>{if(!m)return;const p=document.title;document.title='Instructions · '+m.title+' | Solv';window.scrollTo(0,0);return()=>{document.title=p}},[id]);
+ if(!m||st.mode==='out'||s==='progress')return null;
+ const c=mkCfg(m);const back=m.kind==='custom'?'/mock':'/mock/'+id;
+ const tries=a&&a.hist?a.hist.length:0;const again=s==='done';
+ const anyN=c.num>c.numAtt&&!c.custom;const multi=c.subs.length>1;
+ const subN=c.subs.map(x=>SUBJ[x].name.replace('Mathematics','Maths'));
+ const listJoin=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l[l.length-1];
+ const dur=c.dur?fmtDur(c.dur):null;
+ const kindName=m.kind==='paper'?'Past paper (full syllabus)':m.kind==='subject'?'One-subject mock':'Custom test';
+ const ansN=anyN?c.subs.length*(c.mcq+c.numAtt):c.n;
+ const secLine=c.custom?c.subs.map(x=>SUBJ[x].name+': '+mkMcqIn(m,x)+' single correct, '+mkNumIn(m,x)+' numerical').join('. ')+'.'
+   :'Each subject has Section A ('+c.mcq+' single correct questions) and Section B ('+c.num+' numerical questions).';
+ const begin=()=>{st.mockStart(id);go('/mock/'+id+'/test')};
+ const start=()=>{const other=activeMock(st);if(other&&other.id!==id){oneAtATime(st,other,begin);return}run('s',begin,500)};
+ const P=(n,items,off=0)=>html`<ol className="msi-pts">${items.filter(Boolean).map((t,i)=>html`<li key=${i}><span className="msi-pn">${n}.${i+1+off}</span><div>${t}</div></li>`)}</ol>`;
+ const secs=[
+  ['s1','Before you start'],['s2','Fair play'],['s3','About this test'],['s4','Timer'],['s5','Marking scheme'],
+  ['s6','The question grid'],['s7','Moving between questions'],['s8','Answering a question'],['s9','Submitting the test']];
+ const H=(k,n)=>html`<h2 className="msi-h2" id=${k}><span>${String(n).padStart(2,'0')}</span>${secs[n-1][1]}</h2>`;
+ const doL=[(c.dur?'Keep '+dur+' free, in one sitting.':'Keep enough time to finish in one sitting.'),'Sit somewhere quiet and turn off notifications.','Keep a pen and blank paper for rough work.','Use a charged device with a steady internet connection.'];
+ const dontL=['Use a calculator, log tables or formula sheets.','Keep other tabs or apps open while you answer.',c.dur?'Close or refresh the tab to stop the clock. It keeps running.':'Close the tab and forget to submit.']
+ const ackTxt='I have read the instructions and will take this test honestly, on my own.';
+ return html`<div className="qx-page msi">
+  <div className="qbar"><div className="qbar-in">
+   <a onClick=${()=>go(back)} className="qbar-logo" title="Back" style=${{cursor:'pointer'}}><img className="lg-ic" src=${SOLV_ICON} alt="Solv"/></a>
+   <span className="qbar-sep"></span>
+   <span className="ttl">${m.title}</span>
+   <span className="pos">${m.kind==='paper'?'Past paper':m.kind==='subject'?'One-subject mock':'Custom test'}</span>
+   <span className="sp"></span>
+   ${c.dur?html`<span className="timer msi-timer" title="The timer hasn\u2019t started">${Ic('ClockCircleOutlined')} ${fmtH(c.dur)}<span className="tgt"> not started</span></span>`:null}
+   <${Button} type="text" onClick=${()=>go(back)}>${mob?'Back':'Not now'}<//>
+  </div></div>
+  <div className="msi-shell">
+   <main className="msi-doc">
+    <div className="msi-head">
+     <span className="msi-eye">// Instructions</span>
+     <h1 className="msi-h1">General instructions</h1>
+     <p className="msi-lead">Read these before you start. The timer starts only when you tap Start test.</p>
+     ${again?html`<div className="msi-again">${Ic('ReloadOutlined')}<span>This is attempt ${tries+1}. Same questions, fresh timer. Your first attempt stays your main score.</span></div>`:null}
+    </div>
+
+    <section className="msi-sec">${H('s1',1)}
+     <div className="msi-dd">
+      <div className="msi-do"><em>${Ic('CheckCircleOutlined')} Do</em><ul>${doL.map(t=>html`<li key=${t}><i>${Ic('CheckOutlined')}</i><span>${t}</span></li>`)}</ul></div>
+      <div className="msi-dont"><em>${Ic('CloseCircleOutlined')} Don\u2019t</em><ul>${dontL.map(t=>html`<li key=${t}><i>${Ic('CloseOutlined')}</i><span>${t}</span></li>`)}</ul></div>
+     </div>
+    </section>
+
+    <section className="msi-sec msi-fair">${H('s2',2)}
+     <div className="msi-fair-h"><span>${Ic('SafetyCertificateOutlined')}</span><p>This is practice. Your score is useful only if it shows what you can do on your own. An honest score tells you which chapters to fix before the real exam.</p></div>
+     ${P(2,[
+      'Attempt every question on your own. Don\u2019t take help from friends, family, teachers or coaching groups.',
+      'Don\u2019t use AI tools like ChatGPT, or apps that solve questions from a photo.',
+      'Don\u2019t search for the questions online. '+(m.kind==='paper'?'These are real JEE Main papers, so answers are easy to find and finding them teaches you nothing.':'Looking up answers hides the gaps you came here to find.'),
+      'Don\u2019t look at notes, books or saved solutions while the test is on.',
+      'Use one device and one tab. If you open this test in a second tab, it opens view-only.',
+      'Don\u2019t share the questions or answers with anyone who hasn\u2019t taken this test yet.',
+      'If you\u2019re stuck, mark the question for review or skip it. A guess can cost you a mark.'])}
+    </section>
+
+    <section className="msi-sec">${H('s3',3)}
+     <table className="msi-tbl"><tbody>
+      <tr><th>Test</th><td>${m.title}</td></tr>
+      <tr><th>Type</th><td>${kindName}</td></tr>
+      <tr><th>Subjects</th><td>${listJoin(subN)}</td></tr>
+      <tr><th>Questions</th><td>${anyN?c.n+' in the paper, you answer '+ansN:c.n}</td></tr>
+      <tr><th>Time</th><td>${dur||'No time limit'}</td></tr>
+      <tr><th>Maximum marks</th><td>${c.max}</td></tr>
+     </tbody></table>
+     ${P(3,[
+      'The test has '+c.n+' questions'+(multi?' across '+c.subs.length+' subjects: '+listJoin(subN.map(x=>x.replace('Maths','Mathematics')))+'.':' in '+SUBJ[c.subs[0]].name+'.'),
+      secLine,
+      anyN?'In Section B you answer any '+c.numAtt+' of the '+c.num+' numerical questions in each subject. So you answer '+ansN+' questions in all.':null,
+      m.kind==='paper'?'These are the questions from this JEE Main 2024 shift. We keep them out of chapter practice, so every question is new to you.':null,
+      multi?'Questions appear in exam order: '+listJoin(subN)+'.':null])}
+    </section>
+
+    <section className="msi-sec">${H('s4',4)}
+     ${c.dur?P(4,[
+      'The timer starts when you tap Start test at the bottom of this page. It hasn\u2019t started while you read this.',
+      'The clock at the top right of the test screen shows the time left. It changes colour in the last 10 minutes.',
+      'The timer doesn\u2019t pause. If you close the tab, lose your connection or switch off your device, it keeps running.',
+      'To come back, open Mock tests and tap Resume. You can resume on any device until the time runs out.',
+      'When the clock reaches 0:00:00, the test ends on its own and we submit the answers you saved.',
+      'You can run one timed test at a time. Starting another asks you to resume or submit this one first.'])
+     :P(4,['This test has no time limit. The clock at the top right shows the time you\u2019ve used.','Your saved answers stay until you submit, even if you close the tab.','You can run one test at a time.'])}
+    </section>
+
+    <section className="msi-sec">${H('s5',5)}
+     <table className="msi-tbl msi-mk"><thead><tr><th>Your answer</th><th>Marks</th></tr></thead><tbody>
+      <tr><td>Correct</td><td><b>+4</b></td></tr>
+      <tr><td>Wrong</td><td><b>\u22121</b></td></tr>
+      <tr><td>Not answered</td><td><b>0</b></td></tr>
+      <tr><td>Marked for review, no answer</td><td><b>0</b></td></tr>
+     </tbody></table>
+     ${P(5,[
+      'The same marking applies to single correct and numerical questions.',
+      'A question that is answered and marked for review counts, the same as an answered one.',
+      anyN?'In Section B, if you answer more than '+c.numAtt+' numerical questions in a subject, only the first '+c.numAtt+' by question number count. The rest get no marks, right or wrong.':null,
+      'A wrong answer costs a mark. If you can\u2019t narrow a question down, it\u2019s safer to leave it blank.'])}
+    </section>
+
+    <section className="msi-sec">${H('s6',6)}
+     ${P(6,[
+      'The grid on the right of the test screen shows every question number. On a phone, open it from the bar at the bottom.',
+      'The colour of each number tells you where that question stands:'])}
+     <ul className="msi-key">${MK_GRID.map(([k,n,t,d])=>html`<li key=${k}><div className="pal mkg-p"><a className=${k}>${n}</a></div><div><b>${t}</b><span>${d}</span></div></li>`)}</ul>
+     <ol className="msi-pts"><li><span className="msi-pn">6.3</span><div>The question you\u2019re on has a blue outline.</div></li>${multi?html`<li><span className="msi-pn">6.4</span><div>The count next to each subject tab shows how many you\u2019ve answered in that subject.</div></li>`:null}</ol>
+    </section>
+
+    <section className="msi-sec">${H('s7',7)}
+     ${P(7,[
+      'Tap a number in the grid to go straight to that question.',
+      html`Going to another question from the grid <b>does not save</b> the answer on the question you\u2019re leaving.`,
+      multi?'Use the '+listJoin(subN)+' tabs above the grid to switch subjects. You can switch at any time.':null,
+      'Tap Previous to go back one question.',
+      'On the last question, Save & Next keeps you there. Submit when you\u2019re ready.'])}
+    </section>
+
+    <section className="msi-sec">${H('s8',8)}
+     <h3 className="msi-h3">Single correct questions${c.custom?'':' (Section A)'}</h3>
+     ${P(8,['Tap one of the four options, then tap Save & Next.','To change your answer, tap another option, then Save & Next again.','To remove your answer, tap Clear response.'])}
+     <h3 className="msi-h3">Numerical questions${c.custom?'':' (Section B)'}</h3>
+     ${P(8,['Type a whole number with the number pad, like 12 or \u22123. Decimals and fractions aren\u2019t accepted.','Tap Save & Next to save it.','To remove your answer, tap Clear response.'],3)}
+     <h3 className="msi-h3">Marking a question for review</h3>
+     ${P(8,['Tap Mark for Review & Next to flag a question you want to come back to.','If the question has an answer, the answer is saved and counts for marks.'],6)}
+     <p className="msi-note"><b>Note:</b> picking an option isn\u2019t enough. An answer is saved only when you tap Save & Next or Mark for Review & Next.</p>
+    </section>
+
+    <section className="msi-sec">${H('s9',9)}
+     ${P(9,[
+      'Tap Submit test at the top right when you\u2019re done. Before you confirm, you see how many questions you\u2019ve answered, marked and left in each subject.',
+      'You can\u2019t change your answers after you submit.',
+      'If your internet drops, keep the page open. Your saved answers stay on this device and we submit them when you\u2019re back online.',
+      'After you submit, you see your score, your marks by subject and the solution to every question.',
+      'Mock answers don\u2019t change your streak or your chapter progress.'])}
+    </section>
+   </main>
+  </div>
+  <div className=${'msi-ack'+(ok?' on':'')}><div className="msi-ack-in">
+   <label className="msi-chk"><${Checkbox} checked=${ok} onChange=${e=>setOk(e.target.checked)}/><span>${ackTxt}</span></label>
+   <div className="msi-go">
+    ${c.dur&&!mob&&ok?html`<span className="msi-end">Ends at ${dayjs(now+c.dur*1000).format('h:mm A')}</span>`:null}
+    <${Button} type="primary" size="large" aria-label=${again?'Start attempt '+(tries+1):'Start test'} disabled=${!ok} loading=${bz==='s'} onClick=${start} style=${{fontWeight:700,height:48,minWidth:mob?0:190}} block=${mob}>${again?'Start attempt '+(tries+1):'Start test'} ${Ic('ArrowRightOutlined')}<//>
+   </div>
+  </div></div>
+ </div>`;
+}
 /* Custom test builder (3.2) */
 const PACE=n=>Math.max(5,Math.round(n*180/75));
 function MockBuild({pre}){
@@ -6138,7 +6365,7 @@ function MockBuild({pre}){
   ss.forEach((s,i)=>{const share=cnt==='full'&&useK==null?25:(i===ss.length-1?left:Math.round(n/ss.length));left-=share;const num=cnt==='full'&&useK==null?5:Math.round(share/5);per[s]={mcq:share-num,num}});
   const m={id,kind:'custom',title:'Custom test '+((st.customs||[]).length+1),subs:ss,per,chs:chs.slice(),dur:durMin==null?null:durMin*60,status:'live',createdAt:Date.now(),timed:durMin!=null};
   MOCKM[id]=m;st.patch({customs:[...(st.customs||[]),id]});return id};
- const start=()=>{const begin=()=>{const id=create();setTimeout(()=>{st.mockStart(id);go('/mock/'+id+'/test')},40)};
+ const start=()=>{const begin=()=>{const id=create();setTimeout(()=>go('/mock/'+id+'/start'),40)};
   if(!authed){st.openAuth({trigger:'test_custom',run:begin});return}
   const other=activeMock(st);if(other){oneAtATime(st,other,begin);return}
   begin()};
@@ -6169,7 +6396,7 @@ function MockBuild({pre}){
      ${chs.length?html`<p className="xs mkbd-match">${Ic(few?'ExclamationCircleFilled':'CheckCircleFilled')} ${match} question${match===1?'':'s'} match your chapters</p>`:null}
      ${few?html`<div className="mkbd-few"><b>Only ${match} questions match</b><span>Use ${match}, or add chapters to get ${want}.</span><div className="row" style=${{gap:8,marginTop:10}}><${Button} onClick=${()=>setUseK(match)}>Use ${match}<//><${Button} type="link" onClick=${()=>message.info('Pick more chapters on the left.')}>Add chapters<//></div></div>`:null}
      ${!fullOk&&!few?html`<div className="mkbd-few"><b>Not enough questions for a full test</b><span>A full test needs 20 single correct and 5 numerical per subject. Add chapters, or pick 10, 25 or 50.</span></div>`:null}
-     <${Button} type="primary" size="large" block disabled=${!chs.length||few||!fullOk||limit} onClick=${start} style=${{fontWeight:700,height:50,marginTop:14}}>Start test ${Ic('ArrowRightOutlined')}<//>
+     <${Button} type="primary" size="large" block disabled=${!chs.length||few||!fullOk||limit} onClick=${start} style=${{fontWeight:700,height:50,marginTop:14}} aria-label="Create test">Create test ${Ic('ArrowRightOutlined')}<//>
      ${!chs.length?html`<p className="xs mut" style=${{textAlign:'center',margin:'8px 0 0'}}>Pick at least one chapter.</p>`:authed?html`<p className="xs mut" style=${{textAlign:'center',margin:'8px 0 0'}}>${Math.max(0,CUSTOM_LIMIT-used)} of ${CUSTOM_LIMIT} tests left today</p>`:html`<p className="xs mut" style=${{textAlign:'center',margin:'8px 0 0'}}>Free. You sign up when you start.</p>`}
     </div>
    </aside>
@@ -7676,6 +7903,7 @@ function App(){
  else if(SUBJ[p[0]]&&p[1])page=html`<${ChapterPage} key=${p[0]+p[1]} chKey=${p[0]+'/'+p[1]}/>`;
  else if(p[0]==='q'&&p[1])page=html`<${QuestionPage} key=${p[1]+state.mode} id=${p[1]} from=${route.query.from}/>`;
  else if(p[0]==='mock'&&p[1]&&p[2]==='test')page=html`<${MockTest} key=${p[1]} id=${p[1]}/>`;
+ else if(p[0]==='mock'&&p[1]&&p[2]==='start')page=html`<${MockStart} key=${p[1]} id=${p[1]}/>`;
  else if(p[0]==='mock'&&p[1]&&p[2]==='review')page=html`<${MockReview} key=${p[1]+(route.query.f||'')} id=${p[1]} n=${route.query.n} f=${route.query.f}/>`;
  else if(p[0]==='mock'&&p[1]&&p[2]==='result')page=html`<${MockResult} key=${p[1]} id=${p[1]}/>`;
  else if(p[0]==='mock'&&p[1]==='build')page=html`<${MockBuild} key=${'b'+(route.query.ch||'')} pre=${route.query.ch}/>`;
@@ -7688,7 +7916,7 @@ function App(){
  else if(p[0]==='login')page=html`<${LoginRoute} openAuth=${a=>setAuth(a)} mode=${state.mode}/>`;
  else if(p[0]==='staff')page=html`<${Staff} tab=${p[1]} sub=${p[2]}/>`;
  else page=html`<${NotFound}/>`;
- const isQ=p[0]==='q'||p[0]==='staff'||(p[0]==='mock'&&(p[2]==='test'||p[2]==='review'));
+ const isQ=p[0]==='q'||p[0]==='staff'||(p[0]==='mock'&&(p[2]==='test'||p[2]==='review'||p[2]==='start'));
  return html`<${ConfigProvider} theme=${{token:{colorPrimary:BRAND,borderRadius:6,fontFamily:"'Plus Jakarta Sans',system-ui,sans-serif",colorText:'#171717',colorTextSecondary:'#616161',colorBorder:'#E5E5E5',controlHeight:38,controlHeightLG:46},components:{Segmented:{itemSelectedColor:BRAND,trackBg:'#EFEFEF'},Collapse:{headerBg:'#fff',contentBg:'#fff'}}}}>
   <${Store.Provider} value=${store}>
    ${isQ?null:html`<${Header} route=${route} openAuth=${a=>setAuth(a)} openStreak=${()=>setStreakOpen(true)}/>`}
