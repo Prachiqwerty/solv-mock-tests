@@ -281,6 +281,15 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);bac
 .week i.rest{background:#FFD8C2;color:#C2410C}
 .week i.today{outline:2px dashed var(--flame);outline-offset:1px;background:#fff;color:var(--flame)}
 .bignum{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.sbg-h{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 12px}.sbg-h b{font-size:16px;font-weight:800}.sbg-h span{font-size:13px;color:var(--mut)}
+.sbg-h.sm{margin:20px 0 8px}.sbg-h.sm b{font-size:14px}
+.sbg-next{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
+.sbg-next svg{flex:none}.sbg-nb{flex:1;min-width:0}.sbg-t{font-size:15px;font-weight:700;line-height:1.35;color:var(--ink)}.sbg-s{font-size:13px;color:var(--mut);margin-top:2px;line-height:1.45}
+.sbg-bar{height:8px;border-radius:8px;background:#F0F0F0;margin-top:10px;overflow:hidden}.sbg-bar i{display:block;height:100%;background:#FF6B2C;border-radius:8px}
+.sbg-bl{display:flex;justify-content:space-between;font-size:11.5px;color:#888;margin-top:5px}
+.sbg-shelf{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 8px;scrollbar-width:thin}
+.sbg-it{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:62px;scroll-snap-align:start}
+.sbg-it span{font-size:11.5px;color:var(--ink2);font-weight:600;white-space:nowrap}.sbg-it.lk span{color:#9A9A9A;font-weight:500}.sbg-it.nx span{color:#E2551B;font-weight:700}
 .notice{margin-bottom:16px}
 /* me */
 .heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px}
@@ -2721,7 +2730,7 @@ tr.bu-err>td{background:#FFFBFA!important}
 .dh-wk-d{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .dh-wk-d>div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--mut);font-weight:600}
 .dh-wk-d i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1F2F4;font-style:normal;font-size:11px;color:#fff}
-.dh-wk-d i.on{background:#FF6B2C}.dh-wk-d i.rest{background:#FFD8C2;color:#C2410C}.dh-wk-d i.today{background:#fff;border:2px dashed #FF6B2C}
+.dh-wk-d i.on{background:#FF6B2C}.dh-wk-d i.on .anticon{color:#fff}.dh-wk-d i.rest{background:#FFD8C2;color:#C2410C}.dh-wk-d i.today{background:#fff;border:2px dashed #FF6B2C}
 /* mobile hero */
 .mh-band .mh-hi{font-size:13.5px}
 .mh-top{align-items:center!important}
@@ -5710,11 +5719,24 @@ function ReportModal({qid,onClose}){
   <${Input.TextArea} rows=${3} value=${note} onChange=${e=>setNote(e.target.value)} placeholder="Tell us more (optional)" style=${{marginTop:14}}/>
  <//>`;
 }
+const BADGE_COL=[['#FFA066','#FF6B2C','#C84B15'],['#FF6A55','#E2361F','#A82313'],['#4D7BF0','#0041CA','#062C85'],['#F7C64A','#E09B0E','#9C6A00']];
+const badgeTier=m=>m<=14?0:m<=50?1:m<=150?2:3;
+const BADGE_HEX='M50 4 L88 26 Q92 28 92 33 L92 67 Q92 72 88 74 L50 96 L12 74 Q8 72 8 67 L8 33 Q8 28 12 26 Z';
+const BADGE_FL='M50 18c4 6 9 9 9 16a9 9 0 0 1-18 0c0-4 2-6 4-8 0 3 2 4 3 4 0-5 0-8 2-12z';
+/* Streak badge: 'on' earned (full colour), 'nx' next (dashed outline), 'lk' not earned yet (faint, keeps its group colour) */
+function StreakBadge({m,state,size}){
+ const c=BADGE_COL[badgeTier(m)];const s=size||56;const fs=m>=100?30:34;const gid='sbg-'+m;
+ if(state==='on')return html`<svg width=${s} height=${s} viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id=${gid} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor=${c[0]}/><stop offset="1" stopColor=${c[1]}/></linearGradient></defs><path d=${BADGE_HEX} fill=${'url(#'+gid+')'} stroke=${c[2]} strokeWidth="3"/><path d=${BADGE_FL} fill="#fff" opacity=".9"/><text x="50" y="74" textAnchor="middle" fontWeight="800" fontSize=${fs} fill="#fff">${m}</text></svg>`;
+ if(state==='nx')return html`<svg width=${s} height=${s} viewBox="0 0 100 100" aria-hidden="true"><path d=${BADGE_HEX} fill="#fff" stroke=${c[1]} strokeWidth="3.5" strokeDasharray="7 5"/><path d=${BADGE_FL} fill=${c[1]} opacity=".35"/><text x="50" y="74" textAnchor="middle" fontWeight="800" fontSize=${fs} fill=${c[1]}>${m}</text></svg>`;
+ return html`<svg width=${s} height=${s} viewBox="0 0 100 100" aria-hidden="true"><path d=${BADGE_HEX} fill=${c[1]} fillOpacity=".07" stroke=${c[1]} strokeOpacity=".28" strokeWidth="3"/><path d=${BADGE_FL} fill=${c[1]} opacity=".22"/><text x="50" y="74" textAnchor="middle" fontWeight="800" fontSize=${fs} fill=${c[1]} fillOpacity=".38">${m}</text></svg>`;
+}
 function StreakDrawer({open,onClose}){
  const st=useStore();const ret=st.mode==='ret';
  const first=dayjs('2026-11-01');const offset=(first.day()+6)%7;const today=25;
  const status=d=>{if(!ret)return d===today&&st.today?'on':'';if(d>today)return '';if(d===19)return 'rest';if(d>=14)return 'on';if(d===13)return '';return hh('d'+d)>.3?'on':''};
- const ms=STREAK_MILESTONES;
+ const ms=STREAK_MILESTONES;const has=m=>st.best>=m||st.streak>=m;const earned=ms.filter(has).length;const nx=ms.find(m=>!has(m));
+ const shelf=useRef(null);
+ useEffect(()=>{if(!open)return;const t=setTimeout(()=>{const sh=shelf.current;const el=sh&&sh.querySelector('.sbg-it.nx');if(el&&el.offsetLeft+el.offsetWidth>sh.clientWidth)sh.scrollLeft=el.offsetLeft-sh.clientWidth/2+el.offsetWidth/2},120);return()=>clearTimeout(t)},[open,nx]);
  return html`<${Drawer} open=${open} onClose=${onClose} title="Your streak" width=${420} placement=${window.matchMedia(MQ_MOBILE).matches?'bottom':'right'} height=${window.matchMedia(MQ_MOBILE).matches?'88vh':undefined} className="mh-sheet">
   <div className="row" style=${{alignItems:'baseline'}}><span style=${{color:'#FF6B2C',fontSize:26}}>${Ic('FireFilled')}</span><span className="bignum">${st.streak}</span><span className="mut">day streak</span><span className="sp"></span><span className="mut sm">Best ${st.best}</span></div>
   <p className="mut sm" style=${{lineHeight:1.55}}>Get at least one question right each day. Wrong answers, skips and give-ups don\u2019t count.</p>
@@ -5722,8 +5744,10 @@ function StreakDrawer({open,onClose}){
   <div className="cal">${['M','T','W','T','F','S','S'].map((d,i)=>html`<div key=${'h'+i} className="h">${d}</div>`)}${Array.from({length:offset},(_,i)=>html`<div key=${'e'+i} className="e"></div>`)}${Array.from({length:30},(_,i)=>{const d=i+1;return html`<div key=${d} className=${status(d)+(d===today?' today':'')}>${d}</div>`})}</div>
   <div className="legend"><span><i style=${{background:'#FF6B2C'}}></i>Counted</span><span><i style=${{background:'#FFD8C2'}}></i>Rest day</span></div>
   <div className="card" style=${{padding:16,marginTop:18}}><div className="row"><b>Rest days</b><span className="sp"></span><span>${st.restLeft} of 2 saved</span></div><div className="xs mut" style=${{marginTop:6}}>You earn one every 7 days. It covers a missed day on its own.</div></div>
-  <div className="b" style=${{margin:'20px 0 10px'}}>Milestones</div>
-  <div className="wraprow">${ms.map(m=>html`<span key=${m} className=${'pill '+(st.best>=m||st.streak>=m?'amber':'')}>${m} days</span>`)}</div>
+  <div className="sbg-h"><b>Badges</b><span>${earned} of ${ms.length} earned</span></div>
+  ${nx?html`<div className="sbg-next"><${StreakBadge} m=${nx} state="nx" size=${64}/><div className="sbg-nb"><div className="sbg-t">Next: ${nx}-day badge</div><div className="sbg-s">${st.streak?(nx-st.streak)+' more '+(nx-st.streak===1?'day':'days')+' in a row':'Start today. Get '+nx+' days in a row to earn it.'}</div><div className="sbg-bar" role="progressbar" aria-label=${'Progress to the '+nx+'-day badge'} aria-valuemin="0" aria-valuemax=${nx} aria-valuenow=${st.streak}><i style=${{width:(st.streak/nx*100)+'%'}}></i></div><div className="sbg-bl"><span>Day ${st.streak}</span><span>Day ${nx}</span></div></div></div>`:html`<div className="sbg-next"><${StreakBadge} m=${365} state="on" size=${64}/><div className="sbg-nb"><div className="sbg-t">All ${ms.length} badges earned</div><div className="sbg-s">You kept your streak going for a full year.</div></div></div>`}
+  <div className="sbg-h sm"><b>All badges</b><span>${window.matchMedia(MQ_MOBILE).matches?'Swipe':'Scroll'} to see more</span></div>
+  <div className="sbg-shelf" ref=${shelf} role="list" aria-label="Streak badges">${ms.map(m=>{const s=has(m)?'on':m===nx?'nx':'lk';return html`<div key=${m} role="listitem" className=${'sbg-it '+s} aria-label=${m+'-day badge, '+(s==='on'?'earned':s==='nx'?'next':'not earned yet')}><${StreakBadge} m=${m} state=${s}/><span>${m} days</span></div>`})}</div>
  <//>`;
 }
 
