@@ -1499,6 +1499,15 @@ footer.ft .base{border-top:1px solid var(--line2);padding:16px 0 28px;font-size:
 .mh-cn b{font-size:24px;line-height:1;font-weight:800;color:#fff}.mh-cn em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:2px}
 .mh-ct{display:flex;flex-direction:column;flex:1;min-width:0}.mh-ct b{font-size:14.5px;white-space:nowrap}.mh-ct em{font-style:normal;font-size:12.5px;opacity:.75}
 .set-div{height:1px;background:var(--line2);margin:16px 0}
+.set-pr{padding:4px 24px 8px}
+.set-pr-h{padding:20px 0 16px}.set-pr-h b{display:block;font-size:16px;color:var(--ink)}.set-pr-h span{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
+.set-pr-row{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-top:1px solid var(--line2)}
+.set-pr-l{flex:1;min-width:0}.set-pr-l>b{display:block;font-size:14px;color:var(--ink)}
+.set-pr-v{margin-top:4px;font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.set-pr-v.empty{color:var(--mut2);font-weight:500}
+.set-pr-d{margin-top:4px;font-size:13px;line-height:1.5;color:var(--mut)}
+.set-pr-f{margin-top:12px}.set-pr-act{display:flex;gap:8px;margin-top:12px}
+.set-pr-e{flex:none}
+@media (max-width:640px){.set-pr{padding:0 16px 4px}.set-pr-act .ant-btn{flex:1;height:40px}}
 
 .h6-streak{display:flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#E6EEFF;font-size:14.5px;line-height:1.45;max-width:480px}
 .h6-streak>.anticon{color:#FF8A3D;font-size:18px;flex:none}.h6-streak b{color:#fff}
@@ -5544,15 +5553,81 @@ function SavedPage(){
  </div>`;
 }
 
+const fmtPhone=p=>'+91 '+p.slice(0,5)+' '+p.slice(5);
+const maskPhone=p=>'+91 '+p.slice(0,2)+'\u2022\u2022\u2022\u2022\u2022 '+p.slice(7);
+function PhoneChange({open,cur,onClose,onDone}){
+ const [b,run]=useBusy();
+ const [step,setStep]=useState('num');const [ph,setPh]=useState('');const [otp,setOtp]=useState('');const [wait,setWait]=useState(30);const [taken,setTaken]=useState(false);const [err,setErr]=useState('');
+ useEffect(()=>{if(open){setStep('num');setPh('');setOtp('');setWait(30);setTaken(false);setErr('')}},[open]);
+ useEffect(()=>{if(step!=='otp')return;const iv=setInterval(()=>setWait(w=>w>0?w-1:0),1000);return()=>clearInterval(iv)},[step]);
+ const ok=/^[6-9]\d{9}$/.test(ph);
+ const send=()=>{if(ph===cur){setErr('This is already your number.');return}if(taken){setErr('This number is linked to another Solv account. Use a different number.');return}run('send',()=>setStep('otp'),700)};
+ return html`<${Modal} open=${open} onCancel=${onClose} footer=${null} width=${440} destroyOnClose centered>
+  ${step==='num'?html`<div style=${{paddingTop:6}}>
+   <h3 className="h3">Change phone number</h3>
+   <p className="mut sm" style=${{marginTop:6,lineHeight:1.55}}>You log in with this number. We\u2019ll send a 6-digit code to the new number to check it\u2019s yours. Your streak, saved questions and mock results stay with your account.</p>
+   <div style=${{marginTop:16}}>
+    <label className="su2-lab" htmlFor="pc-num" style=${{display:'block'}}>New phone number</label>
+    <${Input} id="pc-num" size="large" addonBefore="+91" maxLength=${10} value=${ph} onChange=${e=>{setPh(e.target.value.replace(/\D/g,''));setErr('')}} onPressEnter=${()=>ok&&send()} placeholder="10-digit mobile number" status=${err?'error':''} autoFocus/>
+    ${err?html`<div className="su2-err">${err}</div>`:null}
+    <div className="xs mut" style=${{marginTop:10}}>Current number: ${maskPhone(cur)}</div>
+    <${Button} type="primary" size="large" block disabled=${!ok} loading=${b==='send'} onClick=${send} style=${{marginTop:16,fontWeight:700}}>${b==='send'?'Checking':'Send code'}<//>
+    <div className="proto-sim"><span>Prototype only: before sending the code, our system checks the number. Pick what it finds.</span>
+     <div className="seg">${[[false,'New number'],[true,'Already in use']].map(([v,t])=>html`<button key=${t} className=${taken===v?'on':''} onClick=${()=>{setTaken(v);setErr('')}}>${t}</button>`)}</div></div>
+   </div></div>`
+  :html`<div style=${{paddingTop:6}} className="otpwrap">
+   <h3 className="h3">Enter the 6-digit code</h3>
+   <p className="mut sm" style=${{marginTop:6,lineHeight:1.55}}>Sent to ${fmtPhone(ph)}. <a className="lnk" onClick=${()=>setStep('num')}>Change</a></p>
+   <div style=${{marginTop:16}}><${Input.OTP} size="large" length=${6} value=${otp} onChange=${v=>setOtp(v)}/></div>
+   <div className="row xs" style=${{marginTop:12}}>${wait>0?html`<span className="mut">Resend code in 0:${String(wait).padStart(2,'0')}</span>`:html`<a className="lnk" onClick=${()=>setWait(30)}>Resend code</a>`}</div>
+   <${Button} type="primary" size="large" block disabled=${otp.length<6} loading=${b==='ver'} onClick=${()=>run('ver',()=>onDone(ph),800)} style=${{marginTop:16,fontWeight:700}}>${b==='ver'?'Checking':'Verify and save'}<//>
+   <div className="proto-sim"><span>Prototype only: any 6 digits work.</span></div>
+  </div>`}
+ <//>`;
+}
 function SettingsPage(){
  const st=useStore();
  if(st.mode==='out')return html`<${NeedLogin} what="your settings"/>`;
  const [on,setOn]=useState(true);const [time,setTime]=useState('8 PM');const [ch,setCh]=useState('WhatsApp');
+ const [ed,setEd]=useState(null);const [val,setVal]=useState('');const [tried,setTried]=useState(false);const [b,run]=useBusy();const [phOpen,setPhOpen]=useState(false);
+ const prof={name:st.name||(st.mode==='ret'?'Aarav Sharma':''),email:st.email!=null?st.email:(st.mode==='ret'?'aarav.sharma@gmail.com':''),phone:st.phone||'9876543210'};
+ const rules={
+  name:{l:'Name',d:'Only you see this. We use it to greet you.',ph:'First and last name',chk:v=>v.trim().length>=2,e:'Enter your name.',clean:v=>v,save:v=>({name:v.trim()}),done:'Name updated'},
+  handle:{l:'Username',d:'Shown on your profile instead of your name.',ph:'e.g. aarav_k12',chk:v=>/^[a-z0-9_]{3,20}$/.test(v),e:'3 to 20 characters: letters, numbers or _.',clean:v=>v.toLowerCase().replace(/[^a-z0-9_]/g,'').slice(0,20),save:v=>({handle:v}),done:'Username updated'},
+  email:{l:'Email',d:'Only you see this.',ph:'you@example.com',chk:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),e:'Enter a valid email address.',clean:v=>v,save:v=>({email:v.trim()}),done:'Email updated'},
+  cls:{l:'Class',d:'We show chapters from your class first.',chk:v=>!!v,e:'Pick your class.',save:v=>({cls:v}),done:'Class updated'}
+ };
+ const cur={name:prof.name,handle:st.handle,email:prof.email,cls:st.cls};
+ const shown={name:prof.name,handle:st.handle?'@'+st.handle:'',email:prof.email,cls:clsLabel(st.cls)};
+ const start=k=>{setEd(k);setVal(cur[k]||'');setTried(false)};
+ const cancel=()=>{setEd(null);setTried(false)};
+ const save=()=>{const r=rules[ed];setTried(true);if(!r.chk(val))return;if(val===cur[ed]){cancel();return}run('save',()=>{st.patch(r.save(val));message.success(r.done);setEd(null);setTried(false)},550)};
+ const rowFor=k=>{const r=rules[k];const editing=ed===k;const bad=tried&&!r.chk(val);
+  return html`<div className=${'set-pr-row'+(editing?' on':'')} key=${k}>
+   <div className="set-pr-l">
+    <b>${r.l}</b>
+    ${editing?html`<div className="set-pr-d">${r.d}</div>
+     <div className="set-pr-f">${k==='cls'?html`<${Select} size="large" style=${{width:'100%',maxWidth:320}} value=${val||undefined} placeholder="Select your class" onChange=${v=>setVal(v)} options=${CLS_OPTS}/>`
+      :html`<${Input} size="large" style=${{maxWidth:420}} prefix=${k==='handle'?'@':undefined} type=${k==='email'?'email':'text'} value=${val} placeholder=${r.ph} status=${bad?'error':''} onChange=${e=>setVal(r.clean(e.target.value))} onPressEnter=${save} autoFocus/>`}
+      ${bad?html`<div className="su2-err">${r.e}</div>`:null}
+      ${k==='cls'&&val==='B9'?html`<div className="su2-hint">Solv covers Class 11 and 12 chapters. You can still try any question.</div>`:null}
+      <div className="set-pr-act"><${Button} type="primary" loading=${b==='save'} onClick=${save}>Save<//><${Button} onClick=${cancel}>Cancel<//></div></div>`
+    :html`<div className=${'set-pr-v'+(shown[k]?'':' empty')}>${shown[k]||'Not added'}</div><div className="set-pr-d">${r.d}</div>`}
+   </div>
+   ${editing?null:html`<${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>start(k)}>${shown[k]?'Edit':'Add'}<//>`}
+  </div>`};
  return html`<div className="wrap narrow" style=${{paddingTop:28,paddingBottom:40,maxWidth:720}}>
   <h1 className="h2">Settings</h1>
-  <div className="card pad set-prof" style=${{marginTop:20}}>
-   <div className="row" style=${{flexWrap:'wrap',gap:12}}><div style=${{flex:1,minWidth:200}}><b>Class</b><div className="mut sm">We show chapters from your class first.</div></div><${Select} size="large" style=${{width:200}} value=${st.cls} onChange=${v=>{st.patch({cls:v});message.success('Class changed to '+clsLabel(v))}} options=${CLS_OPTS}/></div>
-   <div className="set-div"></div>
+  <div className="card set-pr" style=${{marginTop:20}}>
+   <div className="set-pr-h"><b>Your details</b><span>You added these when you signed up. Change any of them here.</span></div>
+   ${['name','handle','email','cls'].map(rowFor)}
+   <div className="set-pr-row" key="phone">
+    <div className="set-pr-l"><b>Phone number</b><div className="set-pr-v">${maskPhone(prof.phone)}</div><div className="set-pr-d">You log in with this number. To change it, we send a code to the new number.</div></div>
+    <${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>setPhOpen(true)}>Change<//>
+   </div>
+  </div>
+  <${PhoneChange} open=${phOpen} cur=${prof.phone} onClose=${()=>setPhOpen(false)} onDone=${p=>{st.patch({phone:p});setPhOpen(false);message.success('Phone number updated')}}/>
+  <div className="card pad" style=${{marginTop:16}}>
    <div className="row" style=${{flexWrap:'wrap',gap:12}}><div style=${{flex:1,minWidth:200}}><b>Daily goal</b><div className="mut sm">Correct answers a day. Your streak only needs one.</div></div><${Select} size="large" style=${{width:200}} value=${st.goal} onChange=${v=>{st.patch({goal:v});message.success('Daily goal set to '+v+(v===1?' question':' questions')+' a day')}} options=${GOAL_OPTS.map(g=>({value:g,label:g+' a day \u00b7 '+GOAL_META[g]}))}/></div>
   </div>
   <div className="card pad" style=${{marginTop:16}}>
@@ -5561,7 +5636,6 @@ function SettingsPage(){
     <div className="row" style=${{flexWrap:'wrap'}}><span className="mut sm" style=${{width:80}}>Time</span><${Segmented} value=${time} onChange=${setTime} options=${['7 AM','5 PM','8 PM']}/></div>
     <div className="row" style=${{flexWrap:'wrap'}}><span className="mut sm" style=${{width:80}}>Channel</span><span className="sm">${Ic('WhatsAppOutlined',{style:{color:'#16A34A',marginRight:6}})}WhatsApp</span></div></div>`:null}
   </div>
-  <div className="card pad" style=${{marginTop:16}}><div className="row"><div><b>Phone number</b><div className="mut sm">+91 98\u2022\u2022\u2022\u2022\u202243 21</div></div></div></div>
   <div className="card pad" style=${{marginTop:16}}>
    <div className="row"><div><b>Log out</b><div className="mut sm">Clears this device. You stay logged in on your other devices.</div></div><span className="sp"></span><${Button} onClick=${()=>{st.setMode('out');go('/')}}>Log out<//></div>
   </div>
@@ -5630,7 +5704,7 @@ function AuthModal({auth,onClose,onDone}){
  const okPhone=/^[6-9]\d{9}$/.test(phone);
  const okName=name.trim().length>=2;const okEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());const okCls=!!cls;const okAll=okName&&okEmail&&okCls;
  const [uname,setUname]=useState('');const okUser=/^[a-z0-9_]{3,20}$/.test(uname);
- const verify=()=>known?onDone({mode:'ret'}):onDone({mode:'new',cls,goal:1,handle:uname,name:name.trim(),email:email.trim()});
+ const verify=()=>known?onDone({mode:'ret',phone}):onDone({mode:'new',cls,goal:1,handle:uname,name:name.trim(),email:email.trim(),phone});
  const afterPhone=()=>known?setStep('otp'):setStep('profile');
  const tch=k=>()=>setTouched(t=>({...t,[k]:1}));
  if(!auth)return null;
@@ -7911,9 +7985,9 @@ function App(){
   message.open({type:'success',icon:Ic('FireFilled',{style:{color:'#FF6B2C'}}),content:n===1?'Day 1 counted. Your streak has started.':'Day '+n+' counted. Your streak is safe.',duration:2.5})},[state.counted]);
  useEffect(()=>{setCele(0)},[route.path]);
  useEffect(()=>{if(state.streak>prevStreak.current&&motionOK())requestAnimationFrame(()=>gsap.fromTo('.streakpill',{scale:1.35},{scale:1,duration:.9,ease:'elastic.out(1,.35)'}));prevStreak.current=state.streak},[state.streak]);
- const onAuthDone=({mode,cls,goal,handle,name,email})=>{
+ const onAuthDone=({mode,cls,goal,handle,name,email,phone})=>{
   const pending=auth&&auth.run;const home=auth&&auth.trigger==='header';
-  setState(s=>{const base=PRESETS[mode]();const keep=mode==='new'?{attempts:s.attempts,saved:s.saved}:{};return {...base,...keep,...(cls?{cls,goal,handle,name,email}:{})}});
+  setState(s=>{const base=PRESETS[mode]();const keep=mode==='new'?{attempts:s.attempts,saved:s.saved}:{};return {...base,...keep,...(cls?{cls,goal,handle,name,email}:{}),...(phone?{phone}:{})}});
   setAuth(null);if(home)location.hash='#/';
   const trig=auth&&auth.trigger;const isTest=trig==='mock'||trig==='test_custom';
   setTimeout(()=>{if(pending)pending();message.success(mode==='ret'?'Welcome back':isTest?'You\u2019re in. Your test is starting.':trig==='notify'?'You\u2019re in.':'You\u2019re in. Your answers now count for your streak.')},30);
