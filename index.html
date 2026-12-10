@@ -308,6 +308,8 @@ header.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);bac
 .cal div.rest{background:#FFD8C2;color:#C2410C}
 .cal div.pause{background:repeating-linear-gradient(45deg,#EFEFEF,#EFEFEF 4px,#E2E7EF 4px,#E2E7EF 8px)}
 .cal div.today{outline:2px solid var(--ink);outline-offset:1px}
+.sfz{padding:16px;margin-top:18px}.sfz .row{gap:8px}.sfz-dots{display:inline-flex;gap:4px;margin-right:8px}.sfz-dots i{width:12px;height:12px;border-radius:50%;background:#C7CCDA}.sfz-dots i.on{background:var(--flame)}.sfz-n{font-size:14px}
+.sfz-t{margin-top:10px;font-size:14px;font-weight:700;color:var(--ink)}.sfz-s{margin-top:6px;font-size:12.5px;line-height:1.5;color:var(--mut)}
 /* footer */
 footer.ft{border-top:1px solid var(--line);background:#fff;margin-top:0}
 footer.ft .in{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr 1fr;gap:24px;padding:40px 0 24px}
@@ -4056,7 +4058,7 @@ const NewQTag=({c,mode})=>mode&&mode!=='out'&&NEWQ[c.key]?html`<${Tooltip} title
 const ALERTS={
  newq:{ic:'PlusCircleOutlined',h:'5 new questions added to Current Electricity',sub:'Your chapter progress now includes them.',dcta:'Practise now',s:'5 new questions added',cta:'Practise',t:'5 new questions added to Current Electricity',href:'#/physics/current-electricity'},
  risk:{ic:'FireOutlined',h:'Your streak ends at midnight',sub:'Get 1 question right today to keep it going.',dcta:'Solve one now',s:'Streak ends at midnight',cta:'Solve one',t:'Your streak ends at midnight. Get 1 question right to keep it.',href:'#/q/ce3?from=physics%2Fcurrent-electricity'},
- rest:{ic:'SafetyCertificateOutlined',h:'A rest day covered yesterday',sub:'Your streak is safe. You have 1 rest day left.',s:'Rest day used. Streak safe.',t:'A rest day covered yesterday. Your streak is safe.'},
+ rest:{ic:'SafetyCertificateOutlined',h:'A streak freeze covered yesterday',sub:'Your streak is safe. You have 1 streak freeze left.',s:'Streak freeze used. Streak safe.',t:'A streak freeze covered yesterday. Your streak is safe.'},
  ready:{ic:'TrophyOutlined',h:'Current Electricity is now Exam-ready',sub:'80% of core questions solved, 70% right first time.',dcta:'See chapter',s:'Chapter is now Exam-ready',cta:'View',t:'Current Electricity is now Exam-ready.',href:'#/physics/current-electricity'}
 };
 function fireAlert(st,item){
@@ -4617,7 +4619,7 @@ function Landing(){
  const faqs=[
   ['Is Solv really free?','Yes. Every chapter, question, hint and topic is free to read without an account. Our step-by-step solution needs a free account and your answer first, so your practice stays honest.'],
   ['Where do the questions come from?','From official JEE Main 2025 and 2026 papers, every shift, matched with NTA\u2019s final answer keys.'],
-  ['What counts for my streak?','Get at least one question right each day, in practice. A wrong answer shows only \u201cWrong\u201d, so you can try again, and a right retry counts too. If you open a question\u2019s solution before getting it right, that question doesn\u2019t count. You earn a rest day every 7 days to cover a missed day.'],
+  ['What counts for my streak?','Get at least one question right each day, in practice. A wrong answer shows only \u201cWrong\u201d, so you can try again, and a right retry counts too. If you open a question\u2019s solution before getting it right, that question doesn\u2019t count. You earn a streak freeze every 7 days, up to 2. It covers a missed day on its own.'],
   ['Are the mock tests free?','Yes. Each mock has 75 questions picked from JEE Main 2025 and 2026 papers and weighted like the real exam: 3 hours, +4 / \u22121 marking. You need a free account so your answers save and you can resume. You see your score and every solution after you submit.'],
   ['Who runs Solv?','Scaler School of Technology. Solv is not linked to NTA or any exam body.']
  ];
@@ -4827,8 +4829,8 @@ function Dashboard({openStreak,openAuth}){
     <div className="dh-r">
      <button className="dh-fc dh-wk" onClick=${openStreak} aria-label="Your streak this week">
       <div className="dh-wk-h"><b>This week</b><span>${st.today?'Today is counted':'Today is open'}</span></div>
-      <div className="dh-wk-d">${days.map((d,i)=>{const w=weekState[i];const c=w==='on'||w==='today-on'?'on':w==='rest'?'rest':w==='today'?'today':'';return html`<div key=${i}><i className=${c}>${c==='on'?Ic('CheckOutlined'):c==='rest'?'R':''}</i><span>${d}</span></div>`})}</div>
-      ${ret?html`<span className="dh-wk-note">Wednesday was a rest day, so your streak stayed safe. 1 rest day left this week.</span>`:html`<span className="dh-wk-note">Best streak ${st.best} \u00b7 Details</span>`}
+      <div className="dh-wk-d">${days.map((d,i)=>{const w=weekState[i];const c=w==='on'||w==='today-on'?'on':w==='rest'?'rest':w==='today'?'today':'';return html`<div key=${i}><i className=${c}>${c==='on'?Ic('CheckOutlined'):c==='rest'?Ic('SafetyCertificateOutlined'):''}</i><span>${d}</span></div>`})}</div>
+      ${ret?html`<span className="dh-wk-note">A streak freeze covered Wednesday, so your streak stayed safe. 1 streak freeze left.</span>`:html`<span className="dh-wk-note">Best streak ${st.best} \u00b7 Details</span>`}
      </button>
      <a className="dh-fc dh-count" href="#/jee-main"><div className="dh-count-n"><b>${toExam}</b><span>days</span></div><div><b>to JEE Main Session 1</b><span>Starts 20 Jan 2027</span></div>${Ic('RightOutlined')}</a>
     </div>
@@ -5806,18 +5808,22 @@ function StreakBadge({m,state,size}){
 }
 function StreakDrawer({open,onClose}){
  const st=useStore();const ret=st.mode==='ret';
- const first=dayjs('2026-11-01');const offset=(first.day()+6)%7;const today=25;
- const status=d=>{if(!ret)return d===today&&st.today?'on':'';if(d>today)return '';if(d===19)return 'rest';if(d>=14)return 'on';if(d===13)return '';return hh('d'+d)>.3?'on':''};
+ const now=dayjs();const first=now.startOf('month');const offset=(first.day()+6)%7;const today=now.date();const dim=now.daysInMonth();
+ const last=st.today?today:today-1;const startD=last-st.streak;const wed=today-((now.day()+6)%7)+2;const freezeD=ret&&st.streak>6?(wed<today&&wed>=1?wed:last-5):null;
+ const status=d=>{if(d>today)return '';if(!ret)return d===today&&st.today?'on':'';if(d===freezeD)return 'rest';if(d>startD&&d<=last)return 'on';if(d===startD)return '';return hh('d'+d)>.3?'on':''};
+ const fz=st.restLeft||0;const fzNext=7-(st.streak%7);
  const ms=STREAK_MILESTONES;const has=m=>st.best>=m||st.streak>=m;const earned=ms.filter(has).length;const nx=ms.find(m=>!has(m));
  const shelf=useRef(null);
  useEffect(()=>{if(!open)return;const t=setTimeout(()=>{const sh=shelf.current;const el=sh&&sh.querySelector('.sbg-it.nx');if(el&&el.offsetLeft+el.offsetWidth>sh.clientWidth)sh.scrollLeft=el.offsetLeft-sh.clientWidth/2+el.offsetWidth/2},120);return()=>clearTimeout(t)},[open,nx]);
  return html`<${Drawer} open=${open} onClose=${onClose} title="Your streak" width=${420} placement=${window.matchMedia(MQ_MOBILE).matches?'bottom':'right'} height=${window.matchMedia(MQ_MOBILE).matches?'88vh':undefined} className="mh-sheet">
   <div className="row" style=${{alignItems:'baseline'}}><span style=${{color:'#FF6B2C',fontSize:26}}>${Ic('FireFilled')}</span><span className="bignum">${st.streak}</span><span className="mut">day streak</span><span className="sp"></span><span className="mut sm">Best ${st.best}</span></div>
-  <p className="mut sm" style=${{lineHeight:1.55}}>Get at least one question right each day. Wrong answers, skips and give-ups don\u2019t count.</p>
-  <div className="row" style=${{margin:'18px 0 10px'}}><b>November 2026</b></div>
-  <div className="cal">${['M','T','W','T','F','S','S'].map((d,i)=>html`<div key=${'h'+i} className="h">${d}</div>`)}${Array.from({length:offset},(_,i)=>html`<div key=${'e'+i} className="e"></div>`)}${Array.from({length:30},(_,i)=>{const d=i+1;return html`<div key=${d} className=${status(d)+(d===today?' today':'')}>${d}</div>`})}</div>
-  <div className="legend"><span><i style=${{background:'#FF6B2C'}}></i>Counted</span><span><i style=${{background:'#FFD8C2'}}></i>Rest day</span></div>
-  <div className="card" style=${{padding:16,marginTop:18}}><div className="row"><b>Rest days</b><span className="sp"></span><span>${st.restLeft} of 2 saved</span></div><div className="xs mut" style=${{marginTop:6}}>You earn one every 7 days. It covers a missed day on its own.</div></div>
+  <p className="mut sm" style=${{lineHeight:1.55}}>Get at least one question right on your first try each day. Retries, give-ups and opened solutions don\u2019t count.</p>
+  <div className="row" style=${{margin:'18px 0 10px'}}><b>${now.format('MMMM YYYY')}</b></div>
+  <div className="cal">${['M','T','W','T','F','S','S'].map((d,i)=>html`<div key=${'h'+i} className="h">${d}</div>`)}${Array.from({length:offset},(_,i)=>html`<div key=${'e'+i} className="e"></div>`)}${Array.from({length:dim},(_,i)=>{const d=i+1;return html`<div key=${d} className=${status(d)+(d===today?' today':'')}>${d}</div>`})}</div>
+  <div className="legend"><span><i style=${{background:'#FF6B2C'}}></i>Counted</span><span><i style=${{background:'#FFD8C2'}}></i>Streak freeze</span></div>
+  <div className="card sfz"><div className="row"><b>Streak freezes</b><span className="sp"></span><span className="sfz-dots" aria-hidden="true">${[0,1].map(i=>html`<i key=${i} className=${i<fz?'on':''}></i>`)}</span><b className="sfz-n">${fz} of 2 saved</b></div>
+   <div className="sfz-t">${fz===0?'None ready yet. Your next one comes in '+fzNext+(fzNext===1?' day.':' days.'):fz===1?'1 ready. Your next one comes in '+fzNext+(fzNext===1?' day.':' days.'):'Both saved. You can hold 2 at a time.'}</div>
+   <div className="sfz-s">You earn a streak freeze every 7 days, up to 2. It covers a missed day on its own.</div></div>
   <div className="sbg-h"><b>Badges</b><span>${earned} of ${ms.length} earned</span></div>
   ${nx?html`<div className="sbg-next"><${StreakBadge} m=${nx} state="nx" size=${64}/><div className="sbg-nb"><div className="sbg-t">Next: ${nx}-day badge</div><div className="sbg-s">${st.streak?(nx-st.streak)+' more '+(nx-st.streak===1?'day':'days')+' in a row':'Start today. Get '+nx+' days in a row to earn it.'}</div><div className="sbg-bar" role="progressbar" aria-label=${'Progress to the '+nx+'-day badge'} aria-valuemin="0" aria-valuemax=${nx} aria-valuenow=${st.streak}><i style=${{width:(st.streak/nx*100)+'%'}}></i></div><div className="sbg-bl"><span>Day ${st.streak}</span><span>Day ${nx}</span></div></div></div>`:html`<div className="sbg-next"><${StreakBadge} m=${365} state="on" size=${64}/><div className="sbg-nb"><div className="sbg-t">All ${ms.length} badges earned</div><div className="sbg-s">You kept your streak going for a full year.</div></div></div>`}
   <div className="sbg-h sm"><b>All badges</b><span>${window.matchMedia(MQ_MOBILE).matches?'Swipe':'Scroll'} to see more</span></div>
@@ -6887,7 +6893,7 @@ function ProtoSidebar({openOffer}){
     <div className="psb-sub">Chapter done</div>
     <div className="psb-seg">${[['mixed','Some wrong'],['right','All right']].map(([k,l])=>html`<button key=${k} onClick=${()=>withAuth(()=>{const ck='physics/current-electricity';const list=qsFor(ck);const at={};list.forEach((q,i)=>{const bad=q.type==='mcq'?(q.ans+1)%4:q.ans+7;const m=k==='right'?'ok':['ok','bad','ok','gu','ok','bad'][i%6];at[q.id]=m==='ok'?{ans:q.ans,correct:true,secs:52}:m==='gu'?{gaveUp:true,correct:false,secs:80}:{ans:bad,correct:false,secs:95}});st.patch({attempts:{...st.attempts,...at}});go(qHref(list[list.length-1].id,ck).slice(1));setTimeout(()=>st.openDone(ck),500)})}>${l}</button>`)}</div>
     <div className="psb-sub">Right-side alert (with sound)</div>
-    <div className="psb-acts">${[['newq','New questions added','PlusCircleOutlined'],['risk','Streak at risk','FireOutlined'],['rest','Rest day used','SafetyCertificateOutlined'],['ready','Chapter is Exam-ready','TrophyOutlined']].map(([k,l,ic])=>html`<${Button} key=${k} block icon=${Ic(ic)} onClick=${()=>withAuth(()=>fireAlert(st,ALERTS[k]))}>${l}<//>`)}</div>
+    <div className="psb-acts">${[['newq','New questions added','PlusCircleOutlined'],['risk','Streak at risk','FireOutlined'],['rest','Streak freeze used','SafetyCertificateOutlined'],['ready','Chapter is Exam-ready','TrophyOutlined']].map(([k,l,ic])=>html`<${Button} key=${k} block icon=${Ic(ic)} onClick=${()=>withAuth(()=>fireAlert(st,ALERTS[k]))}>${l}<//>`)}</div>
     <div className="psb-sub">Bell dropdown</div>
     <div className="psb-seg">${[['unread','3 unread'],['read','All read'],['empty','Empty']].map(([k,l])=>html`<button key=${k} onClick=${()=>withAuth(()=>{st.setNotifs(k==='empty'?[]:k==='read'?NOTIF_DEMO.map(x=>({...x,read:true})):NOTIF_DEMO.map((x,i)=>({...x,read:i>2})));setTimeout(()=>document.querySelector('.nb-btn')&&document.querySelector('.nb-btn').click(),80)})}>${l}</button>`)}</div>
     <div className="psb-sec">Mock tests</div>
