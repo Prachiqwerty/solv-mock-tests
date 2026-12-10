@@ -1506,8 +1506,8 @@ footer.ft .base{border-top:1px solid var(--line2);padding:16px 0 28px;font-size:
 .set-pr-v{margin-top:4px;font-size:16px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}.set-pr-v.empty{color:var(--mut2);font-weight:500}
 .set-pr-d{margin-top:4px;font-size:13px;line-height:1.5;color:var(--mut)}
 .set-pr-f{margin-top:12px}.set-pr-act{display:flex;gap:8px;margin-top:12px}
-.set-pr-e{flex:none}
-@media (max-width:640px){.set-pr{padding:0 16px 4px}.set-pr-act .ant-btn{flex:1;height:40px}}
+.set-pr-e{flex:none}.set-pr-e .anticon{display:none}
+@media (max-width:640px){.set-pr{padding:0 16px 4px}.set-pr-act .ant-btn{flex:1;height:40px}.set-pr-e.ant-btn{width:40px;height:40px;padding:0;gap:0}.set-pr-e .anticon{display:inline-flex;font-size:17px;color:var(--brand)}.set-pr-e:disabled .anticon{color:var(--mut2)}.set-pr-e .set-pr-t{display:none}}
 
 .h6-streak{display:flex;align-items:center;gap:10px;margin-top:18px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#E6EEFF;font-size:14.5px;line-height:1.45;max-width:480px}
 .h6-streak>.anticon{color:#FF8A3D;font-size:18px;flex:none}.h6-streak b{color:#fff}
@@ -5614,7 +5614,7 @@ function SettingsPage(){
       <div className="set-pr-act"><${Button} type="primary" loading=${b==='save'} onClick=${save}>Save<//><${Button} onClick=${cancel}>Cancel<//></div></div>`
     :html`<div className=${'set-pr-v'+(shown[k]?'':' empty')}>${shown[k]||'Not added'}</div><div className="set-pr-d">${r.d}</div>`}
    </div>
-   ${editing?null:html`<${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>start(k)}>${shown[k]?'Edit':'Add'}<//>`}
+   ${editing?null:html`<${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>start(k)} aria-label=${(shown[k]?'Edit ':'Add ')+r.l.toLowerCase()} icon=${Ic(shown[k]?'EditOutlined':'PlusOutlined')}><span className="set-pr-t">${shown[k]?'Edit':'Add'}</span><//>`}
   </div>`};
  return html`<div className="wrap narrow" style=${{paddingTop:28,paddingBottom:40,maxWidth:720}}>
   <h1 className="h2">Settings</h1>
@@ -5623,7 +5623,7 @@ function SettingsPage(){
    ${['name','handle','email','cls'].map(rowFor)}
    <div className="set-pr-row" key="phone">
     <div className="set-pr-l"><b>Phone number</b><div className="set-pr-v">${maskPhone(prof.phone)}</div><div className="set-pr-d">You log in with this number. To change it, we send a code to the new number.</div></div>
-    <${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>setPhOpen(true)}>Change<//>
+    <${Button} className="set-pr-e" disabled=${!!ed} onClick=${()=>setPhOpen(true)} aria-label="Change phone number" icon=${Ic('EditOutlined')}><span className="set-pr-t">Change</span><//>
    </div>
   </div>
   <${PhoneChange} open=${phOpen} cur=${prof.phone} onClose=${()=>setPhOpen(false)} onDone=${p=>{st.patch({phone:p});setPhOpen(false);message.success('Phone number updated')}}/>
